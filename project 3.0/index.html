@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Detector - AI Media Authentication</title>
+    <meta name="description" content="Upload images, videos, or audio to detect deepfakes using AI-powered analysis">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Animated Background -->
+        <div class="bg-effects">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">🛡️</div>
+            <h1 class="gradient-text">DeepFake Detector</h1>
+            <p class="header-subtitle">Upload an image, video, or audio file to detect if it's AI-generated or authentic
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="upload-section">
+                <div class="upload-zone glass-card" id="upload-zone">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drop your file here</h3>
+                    <p>or click to browse from your computer</p>
+                    <div class="file-types">
+                        <span class="file-type">🖼️ Images</span>
+                        <span class="file-type">🎬 Videos</span>
+                        <span class="file-type">🎵 Audio</span>
+                    </div>
+                    <input type="file" id="file-input" accept="image/*,video/*,audio/*" hidden>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section id="preview-section" class="preview-section hidden">
+                <div class="preview-card glass-card">
+                    <div class="preview-header">
+                        <h3>📁 File Ready for Analysis</h3>
+                        <button class="remove-btn" id="remove-btn">✕ Remove</button>
+                    </div>
+                    <div class="preview-content">
+                        <div id="preview-container"></div>
+                        <div class="file-info">
+                            <p class="file-name" id="file-name"></p>
+                            <p class="file-size" id="file-size"></p>
+                        </div>
+                        <button class="btn btn-primary analyze-btn" id="analyze-btn">
+                            <span class="btn-icon">🔍</span>
+                            <span>Analyze for DeepFake</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section id="analysis-section" class="analysis-section hidden">
+                <div class="analysis-card glass-card">
+                    <div class="analysis-spinner"></div>
+                    <h3 id="analysis-title">Analyzing your file...</h3>
+                    <div class="analysis-steps">
+                        <div class="analysis-step" data-step="0">
+                            <span class="step-icon">○</span>
+                            <span>Extracting media features...</span>
+                        </div>
+                        <div class="analysis-step" data-step="1">
+                            <span class="step-icon">○</span>
+                            <span>Analyzing patterns and artifacts...</span>
+                        </div>
+                        <div class="analysis-step" data-step="2">
+                            <span class="step-icon">○</span>
+                            <span>Running AI detection model...</span>
+                        </div>
+                        <div class="analysis-step" data-step="3">
+                            <span class="step-icon">○</span>
+                            <span>Generating authenticity report...</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="result-card glass-card">
+                    <div class="result-verdict">
+                        <div class="verdict-badge" id="verdict-badge">
+                            <span class="verdict-icon" id="verdict-icon"></span>
+                            <span id="verdict-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-circle">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <circle class="confidence-bg" cx="75" cy="75" r="60" />
+                                <circle class="confidence-fill" id="confidence-fill" cx="75" cy="75" r="60" />
+                            </svg>
+                            <div class="confidence-text" id="confidence-text">0%</div>
+                        </div>
+                        <p class="confidence-label">Confidence Score</p>
+                    </div>
+
+                    <div id="result-preview" class="result-preview"></div>
+
+                    <div class="result-details" id="result-details"></div>
+
+                    <div class="result-actions">
+                        <button class="btn btn-primary" id="reset-btn">
+                            <span class="btn-icon">🔄</span>
+                            <span>Analyze Another File</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🛡️ DeepFake Detector - AI-Powered Media Authentication</p>
+            <p class="disclaimer">⚠️ This is a demonstration. Results are simulated for educational purposes.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
